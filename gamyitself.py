@@ -11,7 +11,7 @@ def target(): #returns a randpm number within a range 100 to 999
     return random.randint(100, 999) 
 
 def numbers1():
-    large_amount=random(0, 5)
+    large_amount=random(0, 4)
     number = random.sample(bigger_numbers, large_amount) #takes bigger numbers without repetition
     for i in range(6 - large_amount): #rest places in our list
         number.append(random.choice(small_numbers)) 
