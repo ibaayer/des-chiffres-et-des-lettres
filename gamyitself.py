@@ -3,7 +3,7 @@ import random as r
 small_numbers=[1,2,3,4,5,6,7,8,9,10]
 bigger_numbers=[25,50,75,100]
 operat=["+","-","*", "/"]
-vowel='aeiou'
+vowel='eyuioa'
 cons='qwrtpsdfghjklzxcvbnm'
 
 
@@ -13,7 +13,7 @@ def target(): #returns a randpm number within a range 100 to 999
     return r.randint(100, 999) 
 
 def numbers1():
-    large_amount=r.randint(0, 4)
+    large_amount=r.randint(0, 4) #range to 4 is just an assumption to not fill every spot in the list
     number = r.sample(bigger_numbers, large_amount) #takes bigger numbers without repetition
     for i in range(6 - large_amount): #rest places in our list
         number.append(r.choice(small_numbers)) #r.choice chooses random value from given sample in paranthases
@@ -47,7 +47,7 @@ def step(nums):
         try:
             a=ask_num(copy)
             copy.remove(a) #we take number only once so we remove it after asking
-            op=input('Choose operator to calculate with {operat}: ')
+            op=input(f'Choose operator to calculate with {operat}: ')
             b=ask_num(copy)
             copy.remove(b)
             res=calc(a,op,b)
@@ -63,14 +63,33 @@ def step(nums):
 def closest(nums, targ):
     close= nums[0] #just for changing its value in the near future
     for i in nums:
-        if abs(targ -i) < abs(targ-close): #if there is the value that closer to our target than close variable
-            close= i   #change our variable if condition satisfies
+        if abs(targ-i) < abs(targ-close): #if there is the value that closer to our target than close variable
+            close= i   #change our variable if condition is satisfied
     return close
 def score(targ, result): 
-    s= 100- abs(targ-result)//10 #amount of points based on guesses
-    if s<0: #if guess is terrible player gets 0 points
+    s= 100-abs(targ-result)//10 #amount of points based on guesses
+    if s<0: #if guess is that terrible so after applying formula the result is either negative number or 0, so player gets 0 points
         s=0
     return s
+def num_round():
+    ult_target=target()
+    nums=numbers1()
+    print(f"Here is your target: {ult_target}. Try to get as close as possible with this list of numbers: {nums}")
+    respond="yes" #later on user will be provided with a question if he wants to make another step or no
+    while respond =="yes" and len(nums)>1: #looping until respond is "no" or len(nums) in the loop is 1(basically, until every number was used and only value that will be still in is result of computations(player's guess))
+        step(nums)
+        print(f"Your target: {ult_target}")
+        respond=(input("Do you want to make anohter step? (yes/no)")).lower() #lower() just in case if answer would be like "YES" or "Yes"
+    finale=closest(nums, ult_target)
+    score_user=score(ult_target, finale)
+    print(f"Your final guess: {finale}, and you get {score_user} points")
+    return 
+
+
+
+
+
+    
 
 
 
@@ -111,3 +130,4 @@ def count_lettres(letters): #funtion that returns the dictionary of every letter
     return counter          
             
 def couldorno(word, letters):
+    pass
