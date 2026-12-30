@@ -4,7 +4,7 @@ small_numbers=[1,2,3,4,5,6,7,8,9,10]
 bigger_numbers=[25,50,75,100]
 operat=["+","-","*", "/"]
 vowel='aeiou'
-cons='bcdfghjklmnpqrstvwxyz'
+cons='qwrtpsdfghjklzxcvbnm'
 
 
 #The start of Part A -- Numbers round
@@ -104,7 +104,7 @@ def allwords():
     except FileNotFoundError:
         print("There is no words.txt file")
     return words
-def count_lettres(letters): #funtion returns the dictionary of every letter frequency of a string
+def count_lettres(letters): #funtion that returns the dictionary of every letter frequency of a string
     counter={}
     for i in letters:
         counter[i]=counter.get(i, 0)+1 
