@@ -68,7 +68,7 @@ def closest(nums, targ):
     return close
 def score(targ, result): 
     s= 100-abs(targ-result)//10 #amount of points based on guesses
-    if s<0: #if guess is that terrible so after applying formula the result is either negative number or 0, so player gets 0 points
+    if s<0: #if guess is that terrible so after applying formula the result is either negative number or 0, so player gets 0 points(0<=s<=100)
         s=0
     return s
 def num_round():
@@ -107,12 +107,13 @@ def letters():
                 letr.append(r.choice(cons))
             if choice!="V" and choice!="V":
                 raise ValueError("Choose V if you want to take VOWEL or C if CONSONANT")
+            print(f"Here is a list with your letters: {letr}")
         except ValueError as e:
             print(e)
     return letr
 
-def allwords():
-    words=set() #set() no letting any dublicates to be added
+def allwords(): #making the set that contains every word for th file words.txt
+    words=set() #set() no letting any dublicates to be added, just in case if there are duplicates in the file
     try:
         with open("words.txt") as f: #we use file with words
             for line in f:
@@ -130,4 +131,45 @@ def count_lettres(letters): #funtion that returns the dictionary of every letter
     return counter          
             
 def couldorno(word, letters):
-    pass
+    wrd=count_lettres(word) #here we use our previous function to count letters repetition in the word that user tries to input
+    letters_user_has=count_lettres(letters) #and letters that he has
+    for i in wrd:
+        if wrd[i]>letters_user_has.get(i,0): #make sure if letters in the word if either has the same amount of them in letters that user has or there are more in player's dictionary so return True
+                                             #otherwise if counter of i if > than in the player's dict we return False 
+            return False
+    return True
+    
+def asking_word(words, letr):
+    while True:                    #looping until either one of returns works or some condition if False
+        users_word =input("Enter your word (If you can't come up with a word press ENTER to give up)")
+        if users_word=="":         #if user gives up
+            return users_word
+        if users_word not in words:                  #in near future will connect variable words with our file words.txt 
+            print("This word doesn't exist. Try again!")
+        elif not couldorno(users_word, letr):        #checks if word feasible to create with letters that user has
+            print("Some letters are not avaiable. Try again!")
+        else:
+            return users_word 
+def longest(words, letr):      #i use the same names in functions variables just for later on to orient better
+    long=''                    #its empty just for the time being then it is going to take different values(words)
+    for i in words:
+        if len(i)> len(long) and couldorno(i, letr): #here we take a random word from the file with words and check if suitable with letters that user got
+            long=i             #changing '' to a word that satisfies the condition above
+    return long
+
+def score_for_letr(long, word):
+    s=100-(len(long) - len(word))*10 #formula to get final score for letters round
+    if s<0:    #as i mentioned before if player's word if terrible or most likely just nothing ("", player gave up), score is automatically 0(0<=s<=100)
+        s=0
+    return s
+
+def letters_round():
+    words = allwords()                        #set with all words
+    ult_letters= letters()                    #letters that user get
+    users_word=asking_word(words, ult_letters) #word that user made with the letters(function checks if it suitable or no)
+    long=longest(words, ult_letters)           #the longest possible word with the letters list
+    scoreL=score_for_letr(long, users_word)    #score for letters round
+    print(f"The longest word from letters that you got: {long}. Your word: {users_word}")
+    print(f"Your score: {scoreL}")
+    return          #to stop our function
+
