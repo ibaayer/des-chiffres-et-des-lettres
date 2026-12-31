@@ -35,7 +35,7 @@ def calc(a,op, b): #usage of our operators with the numbers
     return a//b   #// to get rid of a floating point
 
 def ask_num(nums):
-    num= int(input("Enter your number"))
+    num= int(input("Enter your number: "))
     if num not in nums:
         raise ValueError("The number that you entered is not in your list")
     return num
@@ -79,11 +79,11 @@ def num_round():
     while respond =="yes" and len(nums)>1: #looping until respond is "no" or len(nums) in the loop is 1(basically, until every number was used and only value that will be still in is result of computations(player's guess))
         step(nums)
         print(f"Your target: {ult_target}")
-        respond=(input("Do you want to make anohter step? (yes/no)")).lower() #lower() just in case if answer would be like "YES" or "Yes"
+        respond=(input("Do you want to make anohter step? (yes/no) ")).lower() #lower() just in case if answer would be like "YES" or "Yes"
     finale=closest(nums, ult_target)
     score_user=score(ult_target, finale)
     print(f"Your final guess: {finale}, and you get {score_user} points")
-    return 
+    return score_user
 
 
 
@@ -100,12 +100,12 @@ def letters():
     letr=[]
     while len(letr)<10: #collecting letters up to amount of 10
         try:
-            choice=input("Choose vowel or consonant(V/C)")
+            choice=input("Choose vowel or consonant(V/C): ")
             if choice== "V":
                 letr.append(r.choice(vowel)) 
             elif choice=="C":
                 letr.append(r.choice(cons))
-            if choice!="V" and choice!="V":
+            if choice!="V" and choice!="C":
                 raise ValueError("Choose V if you want to take VOWEL or C if CONSONANT")
             print(f"Here is a list with your letters: {letr}")
         except ValueError as e:
@@ -164,12 +164,24 @@ def score_for_letr(long, word):
     return s
 
 def letters_round():
-    words = allwords()                        #set with all words
+    words = allwords()    #set with all words
+    if len(words)==0:  #if there is no file
+        return 0                    
     ult_letters= letters()                    #letters that user get
     users_word=asking_word(words, ult_letters) #word that user made with the letters(function checks if it suitable or no)
     long=longest(words, ult_letters)           #the longest possible word with the letters list
     scoreL=score_for_letr(long, users_word)    #score for letters round
     print(f"The longest word from letters that you got: {long}. Your word: {users_word}")
     print(f"Your score: {scoreL}")
-    return          #to stop our function
+    return  scoreL        #to stop our function
 
+def main():
+    s_nums=num_round()
+    s_letr=letters_round()
+    total=s_nums+s_letr
+    print(f"Your score for Numbers Round: {s_nums}")
+    print(f"Your score for Letters Round: {s_letr}")
+    print(f"And your total is: {total}/200")
+
+if __name__ == "__main__":
+    main()
