@@ -74,12 +74,14 @@ def score(targ, result):
 def num_round():
     ult_target=target()
     nums=numbers1()
-    print(f"Here is your target: {ult_target}. Try to get as close as possible with this list of numbers: {nums}")
+    print(f"Here is your target: {ult_target}. Try to get as close as possible with this list of numbers: {nums} and operators: {operat}")
     respond="yes" #later on user will be provided with a question if he wants to make another step or no
     while respond =="yes" and len(nums)>1: #looping until respond is "no" or len(nums) in the loop is 1(basically, until every number was used and only value that will be still in is result of computations(player's guess))
         step(nums)
         print(f"Your target: {ult_target}")
         respond=(input("Do you want to make anohter step? (yes/no) ")).lower() #lower() just in case if answer would be like "YES" or "Yes"
+        if respond!="yes" or respond!="no":
+            print("Type either YES or NO")
     finale=closest(nums, ult_target)
     score_user=score(ult_target, finale)
     print(f"Your final guess: {finale}, and you get {score_user} points")
@@ -100,7 +102,7 @@ def letters():
     letr=[]
     while len(letr)<10: #collecting letters up to amount of 10
         try:
-            choice=input("Choose vowel or consonant(V/C): ")
+            choice=input("Choose vowel or consonant(V/C): ").upper().strip()
             if choice== "V":
                 letr.append(r.choice(vowel)) 
             elif choice=="C":
